@@ -827,6 +827,13 @@ const App: React.FC = () => {
     const [modalImageSrc, setModalImageSrc] = useState<string | null>(null);
     const [editMode, setEditMode] = useState<'none' | 'inpaint'>('none');
     const [isManualOpen, setIsManualOpen] = useState(false);
+    // View mode & module selection
+    const [viewMode, setViewMode] = useState<'cards' | 'module'>('cards');
+    const [activeModule, setActiveModule] = useState<'quick' | 'edit' | 'album' | 'synthesis' | 'special' | null>(null);
+    // First page toggles: control which cards are shown
+    const [showAlbumCard, setShowAlbumCard] = useState(true);
+    const [showSynthesisCard, setShowSynthesisCard] = useState(true);
+    const [showSpecialCard, setShowSpecialCard] = useState(true);
     
     // Modal States
     const [isComicModalOpen, setIsComicModalOpen] = useState(false);
@@ -1404,7 +1411,7 @@ ${backgroundInstruction}
                         margin: 0,
                         marginBottom: '0.5rem' 
                     }}>
-                        Banana Canvas
+                        AIXLIFE with Nanobanana
                     </h1>
                     <p style={{ margin: 0, opacity: 0.7, fontSize: '1.1rem' }}>
                         AI 이미지 생성 및 편집 도구
@@ -1424,7 +1431,7 @@ ${backgroundInstruction}
                                 ...styles.button.small,
                             }}
                         >
-                            ⚙️ API 키
+                            API 키
                         </button>
                         <button
                             onClick={() => setIsManualOpen(true)}
@@ -1433,17 +1440,130 @@ ${backgroundInstruction}
                                 ...styles.button.small,
                             }}
                         >
-                            📖 사용법
+                            사용법
                         </button>
                     </div>
                 </header>
 
-                {/* Main Content Grid */}
+                {/* First Page: Card selection and toggles */}
+                {viewMode === 'cards' && (
+                    <div style={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '1.5rem',
+                    }}>
+                        {/* Feature visibility toggles */}
+                        <div style={{
+                            display: 'flex',
+                            flexWrap: 'wrap',
+                            gap: '0.75rem',
+                            justifyContent: 'center',
+                        }}>
+                            <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                                <input type="checkbox" checked={showAlbumCard} onChange={(e) => setShowAlbumCard(e.target.checked)} />
+                                <span>인생 앨범 보이기</span>
+                            </label>
+                            <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                                <input type="checkbox" checked={showSynthesisCard} onChange={(e) => setShowSynthesisCard(e.target.checked)} />
+                                <span>이미지 합성 보이기</span>
+                            </label>
+                            <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                                <input type="checkbox" checked={showSpecialCard} onChange={(e) => setShowSpecialCard(e.target.checked)} />
+                                <span>스페셜 기능 보이기</span>
+                            </label>
+                        </div>
+
+                        {/* Card grid */}
+                        <div style={{
+                            display: 'grid',
+                            gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+                            gap: '1rem',
+                        }}>
+                            {/* Quick Actions Card */}
+                            <div style={styles.card}>
+                                <h3 style={styles.sectionTitle}>빠른 작업</h3>
+                                <p style={{ opacity: 0.7, fontSize: '0.9rem', marginBottom: '1rem' }}>배경 제거, 부분 삭제, 증명사진, 평면도 3D</p>
+                                <button
+                                    style={{ ...styles.button.base, ...styles.button.primary, width: '100%' }}
+                                    onClick={() => { setActiveModule('quick'); setViewMode('module'); }}
+                                >
+                                    선택
+                                </button>
+                            </div>
+
+                            {/* Image Edit Card */}
+                            <div style={styles.card}>
+                                <h3 style={styles.sectionTitle}>이미지 편집</h3>
+                                <p style={{ opacity: 0.7, fontSize: '0.9rem', marginBottom: '1rem' }}>스타일 변환, 복원, 업스케일 등</p>
+                                <button
+                                    style={{ ...styles.button.base, ...styles.button.primary, width: '100%' }}
+                                    onClick={() => { setActiveModule('edit'); setViewMode('module'); }}
+                                >
+                                    선택
+                                </button>
+                            </div>
+
+                            {/* Life Album Card */}
+                            {showAlbumCard && (
+                                <div style={styles.card}>
+                                    <h3 style={styles.sectionTitle}>인생 앨범 제작</h3>
+                                    <p style={{ opacity: 0.7, fontSize: '0.9rem', marginBottom: '1rem' }}>한 사람의 다양한 나이대 이미지</p>
+                                    <button
+                                        style={{ ...styles.button.base, ...styles.button.primary, width: '100%' }}
+                                        onClick={() => { setActiveModule('album'); setViewMode('module'); }}
+                                    >
+                                        선택
+                                    </button>
+                                </div>
+                            )}
+
+                            {/* Synthesis Card */}
+                            {showSynthesisCard && (
+                                <div style={styles.card}>
+                                    <h3 style={styles.sectionTitle}>이미지 합성</h3>
+                                    <p style={{ opacity: 0.7, fontSize: '0.9rem', marginBottom: '1rem' }}>여러 이미지를 하나로 합성</p>
+                                    <button
+                                        style={{ ...styles.button.base, ...styles.button.primary, width: '100%' }}
+                                        onClick={() => { setActiveModule('synthesis'); setViewMode('module'); }}
+                                    >
+                                        선택
+                                    </button>
+                                </div>
+                            )}
+
+                            {/* Special Card */}
+                            {showSpecialCard && (
+                                <div style={styles.card}>
+                                    <h3 style={styles.sectionTitle}>스페셜 기능</h3>
+                                    <p style={{ opacity: 0.7, fontSize: '0.9rem', marginBottom: '1rem' }}>스토리, 레시피 등 확장 기능</p>
+                                    <button
+                                        style={{ ...styles.button.base, ...styles.button.primary, width: '100%' }}
+                                        onClick={() => { setActiveModule('special'); setViewMode('module'); }}
+                                    >
+                                        선택
+                                    </button>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                )}
+
+                {/* Module View: enlarged center edit UI and results */}
+                {viewMode === 'module' && (
                 <main style={{ 
                     display: 'grid', 
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))',
+                    gridTemplateColumns: '320px 1.6fr 2fr',
                     gap: '2rem'
                 }}>
+                    {/* Back to cards */}
+                    <div style={{ gridColumn: '1 / -1', marginTop: '-1rem', marginBottom: '-1rem' }}>
+                        <button
+                            onClick={() => { setViewMode('cards'); setActiveModule(null); }}
+                            style={{ ...styles.button.base, ...styles.button.small }}
+                        >
+                            ← 전체 메뉴
+                        </button>
+                    </div>
                     {/* Left Column - Input & Quick Actions */}
                     <div>
                         {editMode === 'inpaint' && originalImage ? (
@@ -1463,91 +1583,6 @@ ${backgroundInstruction}
                             </div>
                         ) : (
                             <>
-                                {/* Image Generation Section */}
-                                {!originalImage && (
-                                    <div style={styles.card}>
-                                        <h2 style={styles.sectionTitle}>🎨 이미지 생성</h2>
-                                        <div style={{ marginBottom: '1rem' }}>
-                                            <textarea
-                                                value={originalImagePrompt}
-                                                onChange={(e) => setOriginalImagePrompt(e.target.value)}
-                                                placeholder="생성할 이미지를 설명해주세요..."
-                                                style={{
-                                                    ...styles.input,
-                                                    minHeight: '100px',
-                                                    resize: 'vertical',
-                                                }}
-                                                disabled={isActionDisabled || !hasApiKey}
-                                            />
-                                        </div>
-                                        <div style={{ marginBottom: '1rem' }}>
-                                            <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.875rem' }}>
-                                                카테고리:
-                                            </label>
-                                            <select
-                                                value={imageCategory}
-                                                onChange={(e) => setImageCategory(e.target.value as ImageCategory)}
-                                                disabled={isActionDisabled || !hasApiKey}
-                                                style={styles.input}
-                                            >
-                                                <option value="default">기본</option>
-                                                <option value="realistic">사실적인 사진</option>
-                                                <option value="food">음식 사진</option>
-                                                <option value="architecture">건축 사진</option>
-                                                <option value="fantasy">판타지 아트</option>
-                                                <option value="watercolor">수채화</option>
-                                                <option value="3d">3D 렌더</option>
-                                                <option value="vector">벡터 일러스트</option>
-                                                <option value="sticker">스티커</option>
-                                                <option value="logo">로고</option>
-                                                <option value="minimalist">미니멀리스트</option>
-                                            </select>
-                                        </div>
-                                        <div style={{ marginBottom: '1rem' }}>
-                                            <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.875rem' }}>
-                                                종횡비:
-                                            </label>
-                                            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-                                                {(['1:1', '16:9', '9:16', '4:3', '3:4'] as const).map(ratio => (
-                                                    <OptionButton
-                                                        key={ratio}
-                                                        isActive={aspectRatio === ratio}
-                                                        onClick={() => setAspectRatio(ratio)}
-                                                        disabled={isActionDisabled || !hasApiKey}
-                                                    >
-                                                        {ratio}
-                                                    </OptionButton>
-                                                ))}
-                                            </div>
-                                        </div>
-                                        <div style={{ display: 'flex', gap: '0.75rem' }}>
-                                            <button
-                                                onClick={handleSuggestOriginalPrompt}
-                                                disabled={isActionDisabled || isOriginalSuggesting || !originalImagePrompt.trim() || !hasApiKey}
-                                                style={{
-                                                    ...styles.button.base,
-                                                    flex: 1,
-                                                    ...(isActionDisabled || isOriginalSuggesting || !originalImagePrompt.trim() || !hasApiKey ? styles.button.disabled : {})
-                                                }}
-                                            >
-                                                {isOriginalSuggesting ? '제안 중...' : '프롬프트 개선'}
-                                            </button>
-                                            <button
-                                                onClick={handleGenerateOriginalImage}
-                                                disabled={isActionDisabled || isGeneratingOriginal || !originalImagePrompt.trim() || !hasApiKey}
-                                                style={{
-                                                    ...styles.button.base,
-                                                    ...styles.button.primary,
-                                                    flex: 1,
-                                                    ...(isActionDisabled || isGeneratingOriginal || !originalImagePrompt.trim() || !hasApiKey ? styles.button.disabled : {})
-                                                }}
-                                            >
-                                                {isGeneratingOriginal ? '생성 중...' : '이미지 생성'}
-                                            </button>
-                                        </div>
-                                    </div>
-                                )}
-
                                 {/* Original Image Uploader */}
                                 <ImageUploader
                                     title="원본 이미지"
@@ -1556,69 +1591,101 @@ ${backgroundInstruction}
                                     value={originalImage}
                                     onImageClick={setModalImageSrc}
                                 />
-
-                                {/* Quick Actions */}
-                                {originalImage && (
-                                    <div style={styles.card}>
-                                        <h3 style={styles.sectionTitle}>⚡ 빠른 작업</h3>
-                                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '0.75rem' }}>
-                                            <button 
-                                                onClick={handleRemoveBackground} 
-                                                disabled={isQuickActionDisabled || !hasApiKey}
-                                                style={{
-                                                    ...styles.button.base,
-                                                    ...styles.button.small,
-                                                    ...(isQuickActionDisabled || !hasApiKey ? styles.button.disabled : {})
-                                                }}
-                                            >
-                                                ✂️ 배경 제거
-                                            </button>
-                                            <button 
-                                                onClick={() => setEditMode('inpaint')} 
-                                                disabled={isQuickActionDisabled || !hasApiKey}
-                                                style={{
-                                                    ...styles.button.base,
-                                                    ...styles.button.small,
-                                                    ...(isQuickActionDisabled || !hasApiKey ? styles.button.disabled : {})
-                                                }}
-                                            >
-                                                🎨 부분 삭제
-                                            </button>
-                                            <button 
-                                                onClick={handleProofPhoto} 
-                                                disabled={isQuickActionDisabled || !hasApiKey}
-                                                style={{
-                                                    ...styles.button.base,
-                                                    ...styles.button.small,
-                                                    ...(isQuickActionDisabled || !hasApiKey ? styles.button.disabled : {})
-                                                }}
-                                            >
-                                                🆔 증명사진
-                                            </button>
-                                            <button 
-                                                onClick={() => setIsFloorplanModalOpen(true)} 
-                                                disabled={isQuickActionDisabled || !hasApiKey}
-                                                style={{
-                                                    ...styles.button.base,
-                                                    ...styles.button.small,
-                                                    ...(isQuickActionDisabled || !hasApiKey ? styles.button.disabled : {})
-                                                }}
-                                            >
-                                                🏠 평면도 3D
-                                            </button>
-                                        </div>
-                                    </div>
-                                )}
                             </>
                         )}
                     </div>
 
                     {/* Middle Column - Edit & Special Features */}
                     <div>
-                        {/* Image Edit Section */}
-                        {originalImage && (
+                        {/* Image Generation Section - now centered and larger */}
+                        {activeModule === 'edit' && !originalImage && (
                             <div style={styles.card}>
-                                <h2 style={styles.sectionTitle}>✏️ 이미지 편집</h2>
+                                <h2 style={styles.sectionTitle}>이미지 생성</h2>
+                                <div style={{ marginBottom: '1rem' }}>
+                                    <textarea
+                                        value={originalImagePrompt}
+                                        onChange={(e) => setOriginalImagePrompt(e.target.value)}
+                                        placeholder="생성할 이미지를 설명해주세요..."
+                                        style={{
+                                            ...styles.input,
+                                            minHeight: '140px',
+                                            resize: 'vertical',
+                                        }}
+                                        disabled={isActionDisabled || !hasApiKey}
+                                    />
+                                </div>
+                                <div style={{ marginBottom: '1rem' }}>
+                                    <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.875rem' }}>
+                                        카테고리:
+                                    </label>
+                                    <select
+                                        value={imageCategory}
+                                        onChange={(e) => setImageCategory(e.target.value as ImageCategory)}
+                                        disabled={isActionDisabled || !hasApiKey}
+                                        style={styles.input}
+                                    >
+                                        <option value="default">기본</option>
+                                        <option value="realistic">사실적인 사진</option>
+                                        <option value="food">음식 사진</option>
+                                        <option value="architecture">건축 사진</option>
+                                        <option value="fantasy">판타지 아트</option>
+                                        <option value="watercolor">수채화</option>
+                                        <option value="3d">3D 렌더</option>
+                                        <option value="vector">벡터 일러스트</option>
+                                        <option value="sticker">스티커</option>
+                                        <option value="logo">로고</option>
+                                        <option value="minimalist">미니멀리스트</option>
+                                    </select>
+                                </div>
+                                <div style={{ marginBottom: '1rem' }}>
+                                    <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.875rem' }}>
+                                        종횡비:
+                                    </label>
+                                    <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                                        {(['1:1', '16:9', '9:16', '4:3', '3:4'] as const).map(ratio => (
+                                            <OptionButton
+                                                key={ratio}
+                                                isActive={aspectRatio === ratio}
+                                                onClick={() => setAspectRatio(ratio)}
+                                                disabled={isActionDisabled || !hasApiKey}
+                                            >
+                                                {ratio}
+                                            </OptionButton>
+                                        ))}
+                                    </div>
+                                </div>
+                                <div style={{ display: 'flex', gap: '0.75rem' }}>
+                                    <button
+                                        onClick={handleSuggestOriginalPrompt}
+                                        disabled={isActionDisabled || isOriginalSuggesting || !originalImagePrompt.trim() || !hasApiKey}
+                                        style={{
+                                            ...styles.button.base,
+                                            flex: 1,
+                                            ...(isActionDisabled || isOriginalSuggesting || !originalImagePrompt.trim() || !hasApiKey ? styles.button.disabled : {})
+                                        }}
+                                    >
+                                        {isOriginalSuggesting ? '제안 중...' : '프롬프트 개선'}
+                                    </button>
+                                    <button
+                                        onClick={handleGenerateOriginalImage}
+                                        disabled={isActionDisabled || isGeneratingOriginal || !originalImagePrompt.trim() || !hasApiKey}
+                                        style={{
+                                            ...styles.button.base,
+                                            ...styles.button.primary,
+                                            flex: 1,
+                                            ...(isActionDisabled || isGeneratingOriginal || !originalImagePrompt.trim() || !hasApiKey ? styles.button.disabled : {})
+                                        }}
+                                    >
+                                        {isGeneratingOriginal ? '생성 중...' : '이미지 생성'}
+                                    </button>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* Image Edit Section */}
+                        {activeModule === 'edit' && originalImage && (
+                            <div style={styles.card}>
+                                <h2 style={styles.sectionTitle}>이미지 편집</h2>
                                 
                                 <div style={{ marginBottom: '1rem' }}>
                                     <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.875rem' }}>
@@ -1676,7 +1743,7 @@ ${backgroundInstruction}
                                                 ...(isActionDisabled || !hasApiKey ? styles.button.disabled : {})
                                             }}
                                         >
-                                            💬 만화
+                                            만화 패널 생성
                                         </button>
                                     </div>
                                 </div>
@@ -1727,9 +1794,9 @@ ${backgroundInstruction}
                         )}
 
                         {/* Life Album Section */}
-                        {originalImage && (
+                        {activeModule === 'album' && originalImage && (
                             <div style={styles.card}>
-                                <h2 style={styles.sectionTitle}>📸 인생 앨범 제작</h2>
+                                <h2 style={styles.sectionTitle}>인생 앨범 제작</h2>
                                 <div style={{ marginBottom: '1rem' }}>
                                     <input
                                         type="number"
@@ -1773,9 +1840,9 @@ ${backgroundInstruction}
                         )}
 
                         {/* Image Synthesis Section */}
-                        {originalImage && (
+                        {activeModule === 'synthesis' && originalImage && (
                             <div style={styles.card}>
-                                <h2 style={styles.sectionTitle}>🔀 이미지 합성</h2>
+                                <h2 style={styles.sectionTitle}>이미지 합성</h2>
                                 <div style={{ marginBottom: '1rem' }}>
                                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '0.75rem' }}>
                                         {synthesisImages.map((entry, index) => (
@@ -1868,36 +1935,91 @@ ${backgroundInstruction}
                             </div>
                         )}
 
-                        {/* Special Features */}
-                        <div style={styles.card}>
-                            <h2 style={styles.sectionTitle}>✨ 스페셜 기능</h2>
-                            <div style={{ display: 'flex', gap: '0.75rem' }}>
-                                <button
-                                    onClick={() => setIsStoryModalOpen(true)}
-                                    disabled={isActionDisabled || !hasApiKey}
-                                    style={{
-                                        ...styles.button.base,
-                                        ...styles.button.primary,
-                                        flex: 1,
-                                        ...(isActionDisabled || !hasApiKey ? styles.button.disabled : {})
-                                    }}
-                                >
-                                    📚 스토리
-                                </button>
-                                <button
-                                    onClick={() => setIsRecipeModalOpen(true)}
-                                    disabled={isActionDisabled || !hasApiKey}
-                                    style={{
-                                        ...styles.button.base,
-                                        ...styles.button.primary,
-                                        flex: 1,
-                                        ...(isActionDisabled || !hasApiKey ? styles.button.disabled : {})
-                                    }}
-                                >
-                                    🍳 레시피
-                                </button>
+                        {/* Quick Actions */}
+                        {activeModule === 'quick' && originalImage && (
+                            <div style={styles.card}>
+                                <h3 style={styles.sectionTitle}>빠른 작업</h3>
+                                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '0.75rem' }}>
+                                    <button 
+                                        onClick={handleRemoveBackground} 
+                                        disabled={isQuickActionDisabled || !hasApiKey}
+                                        style={{
+                                            ...styles.button.base,
+                                            ...styles.button.small,
+                                            ...(isQuickActionDisabled || !hasApiKey ? styles.button.disabled : {})
+                                        }}
+                                    >
+                                        배경 제거
+                                    </button>
+                                    <button 
+                                        onClick={() => setEditMode('inpaint')} 
+                                        disabled={isQuickActionDisabled || !hasApiKey}
+                                        style={{
+                                            ...styles.button.base,
+                                            ...styles.button.small,
+                                            ...(isQuickActionDisabled || !hasApiKey ? styles.button.disabled : {})
+                                        }}
+                                    >
+                                        부분 삭제
+                                    </button>
+                                    <button 
+                                        onClick={handleProofPhoto} 
+                                        disabled={isQuickActionDisabled || !hasApiKey}
+                                        style={{
+                                            ...styles.button.base,
+                                            ...styles.button.small,
+                                            ...(isQuickActionDisabled || !hasApiKey ? styles.button.disabled : {})
+                                        }}
+                                    >
+                                        증명사진
+                                    </button>
+                                    <button 
+                                        onClick={() => setIsFloorplanModalOpen(true)} 
+                                        disabled={isQuickActionDisabled || !hasApiKey}
+                                        style={{
+                                            ...styles.button.base,
+                                            ...styles.button.small,
+                                            ...(isQuickActionDisabled || !hasApiKey ? styles.button.disabled : {})
+                                        }}
+                                    >
+                                        평면도 3D
+                                    </button>
+                                </div>
                             </div>
-                        </div>
+                        )}
+
+                        {/* Special Features */}
+                        {activeModule === 'special' && (
+                            <div style={styles.card}>
+                                <h2 style={styles.sectionTitle}>스페셜 기능</h2>
+                                <div style={{ display: 'flex', gap: '0.75rem' }}>
+                                    <button
+                                        onClick={() => setIsStoryModalOpen(true)}
+                                        disabled={isActionDisabled || !hasApiKey}
+                                        style={{
+                                            ...styles.button.base,
+                                            ...styles.button.primary,
+                                            flex: 1,
+                                            ...(isActionDisabled || !hasApiKey ? styles.button.disabled : {})
+                                        }}
+                                    >
+                                        스토리
+                                    </button>
+                                    <button
+                                        onClick={() => setIsRecipeModalOpen(true)}
+                                        disabled={isActionDisabled || !hasApiKey}
+                                        style={{
+                                            ...styles.button.base,
+                                            ...styles.button.primary,
+                                            flex: 1,
+                                            ...(isActionDisabled || !hasApiKey ? styles.button.disabled : {})
+                                        }}
+                                    >
+                                        레시피
+                                    </button>
+                                </div>
+                            </div>
+                        )}
                     </div>
 
                     {/* Right Column - Results */}
@@ -1910,6 +2032,7 @@ ${backgroundInstruction}
                         />
                     </div>
                 </main>
+                )}
 
                 {/* Modals */}
                 {modalImageSrc && (

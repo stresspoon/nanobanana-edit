@@ -132,17 +132,14 @@ export const ManualModal: React.FC<ManualModalProps> = ({ isOpen, onClose }) => 
     <div style={styles.overlay} onClick={onClose}>
       <div style={styles.modal} onClick={(e) => e.stopPropagation()}>
         <div style={styles.header}>
-          <h2 style={styles.title}>🎨 Banana Canvas 사용 가이드</h2>
+          <h2 style={styles.title}>AIXLIFE with Nanobanana 사용 가이드</h2>
           <button onClick={onClose} style={styles.closeButton}>×</button>
         </div>
         
         <div style={styles.content}>
           {/* 시작하기 */}
           <div style={styles.section}>
-            <h3 style={styles.sectionTitle}>
-              <span>🚀</span>
-              <span>시작하기 (5분이면 충분해요!)</span>
-            </h3>
+            <h3 style={styles.sectionTitle}>시작하기 (5분이면 충분해요!)</h3>
             
             <div style={styles.step}>
               <span style={styles.stepNumber}>1</span>
@@ -152,7 +149,7 @@ export const ManualModal: React.FC<ManualModalProps> = ({ isOpen, onClose }) => 
                   Google AI Studio에서 무료로 API 키를 받으세요.
                 </div>
                 <div style={styles.example}>
-                  👉 <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" style={{ color: theme.colors.background }}>
+                  <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" style={{ color: theme.colors.background }}>
                     여기를 클릭하면 바로 갈 수 있어요
                   </a>
                 </div>
@@ -164,7 +161,7 @@ export const ManualModal: React.FC<ManualModalProps> = ({ isOpen, onClose }) => 
               <div>
                 <strong>API 키 입력하기</strong>
                 <div style={{ marginTop: '0.5rem' }}>
-                  화면 오른쪽 위 <span style={styles.button}>⚙️ API 키</span> 버튼을 눌러서 복사한 키를 붙여넣으세요.
+                  화면 오른쪽 위 <span style={styles.button}>API 키</span> 버튼을 눌러서 복사한 키를 붙여넣으세요.
                 </div>
               </div>
             </div>
@@ -180,16 +177,13 @@ export const ManualModal: React.FC<ManualModalProps> = ({ isOpen, onClose }) => 
             </div>
 
             <div style={styles.tip}>
-              💡 <strong>꿀팁!</strong> API 키는 한 번만 입력하면 계속 사용할 수 있어요.
+              <strong>꿀팁:</strong> API 키는 한 번만 입력하면 계속 사용할 수 있어요.
             </div>
           </div>
 
           {/* 기본 기능 */}
           <div style={styles.section}>
-            <h3 style={styles.sectionTitle}>
-              <span>✏️</span>
-              <span>이미지 편집하기</span>
-            </h3>
+            <h3 style={styles.sectionTitle}>이미지 편집하기</h3>
 
             <div style={{ marginBottom: '1.5rem' }}>
               <strong style={styles.highlight}>스타일 변환</strong> - 사진을 예술작품으로!
@@ -213,42 +207,36 @@ export const ManualModal: React.FC<ManualModalProps> = ({ isOpen, onClose }) => 
             </div>
 
             <div style={styles.tip}>
-              💡 여러 개를 동시에 선택할 수 있어요!
+              여러 개를 동시에 선택할 수 있어요!
             </div>
           </div>
 
           {/* 빠른 작업 */}
           <div style={styles.section}>
-            <h3 style={styles.sectionTitle}>
-              <span>⚡</span>
-              <span>빠른 작업 (클릭 한 번이면 끝!)</span>
-            </h3>
+            <h3 style={styles.sectionTitle}>빠른 작업 (클릭 한 번이면 끝!)</h3>
 
             <div style={{ paddingLeft: '1rem' }}>
               <div style={{ marginBottom: '1rem' }}>
-                <span style={styles.button}>✂️ 배경 제거</span> - 인물만 깔끔하게 오려내기
+                <span style={styles.button}>배경 제거</span> - 인물만 깔끔하게 오려내기
               </div>
               <div style={{ marginBottom: '1rem' }}>
-                <span style={styles.button}>🎨 부분 삭제</span> - 원하지 않는 부분 지우기
+                <span style={styles.button}>부분 삭제</span> - 원하지 않는 부분 지우기
               </div>
               <div style={{ marginBottom: '1rem' }}>
-                <span style={styles.button}>🆔 증명사진</span> - 여권/이력서용 사진 만들기
+                <span style={styles.button}>증명사진</span> - 여권/이력서용 사진 만들기
               </div>
               <div style={{ marginBottom: '1rem' }}>
-                <span style={styles.button}>🏠 평면도 3D</span> - 도면을 입체로 변환
+                <span style={styles.button}>평면도 3D</span> - 도면을 입체로 변환
               </div>
             </div>
           </div>
 
           {/* 특별 기능 */}
           <div style={styles.section}>
-            <h3 style={styles.sectionTitle}>
-              <span>✨</span>
-              <span>특별한 기능들</span>
-            </h3>
+            <h3 style={styles.sectionTitle}>특별한 기능들</h3>
 
             <div style={{ marginBottom: '1.5rem' }}>
-              <strong style={styles.highlight}>📸 인생 앨범</strong>
+              <strong style={styles.highlight}>인생 앨범</strong>
               <div style={{ marginTop: '0.5rem', paddingLeft: '1rem' }}>
                 현재 사진으로 아기부터 노년까지의 모습을 만들어요.<br />
                 나이를 입력하면 자동으로 생성됩니다!
@@ -256,7 +244,7 @@ export const ManualModal: React.FC<ManualModalProps> = ({ isOpen, onClose }) => 
             </div>
 
             <div style={{ marginBottom: '1.5rem' }}>
-              <strong style={styles.highlight}>🔀 이미지 합성</strong>
+              <strong style={styles.highlight}>이미지 합성</strong>
               <div style={{ marginTop: '0.5rem', paddingLeft: '1rem' }}>
                 여러 사진을 하나로 합쳐요.<br />
                 예: 내 얼굴 + 슈퍼히어로 옷 = 나만의 히어로!
@@ -264,7 +252,7 @@ export const ManualModal: React.FC<ManualModalProps> = ({ isOpen, onClose }) => 
             </div>
 
             <div style={{ marginBottom: '1.5rem' }}>
-              <strong style={styles.highlight}>📚 스토리 생성</strong>
+              <strong style={styles.highlight}>스토리 생성</strong>
               <div style={{ marginTop: '0.5rem', paddingLeft: '1rem' }}>
                 8컷의 연속 이미지로 이야기를 만들어요.<br />
                 동화책이나 웹툰처럼!
@@ -272,7 +260,7 @@ export const ManualModal: React.FC<ManualModalProps> = ({ isOpen, onClose }) => 
             </div>
 
             <div style={{ marginBottom: '1.5rem' }}>
-              <strong style={styles.highlight}>🍳 레시피 생성</strong>
+              <strong style={styles.highlight}>레시피 생성</strong>
               <div style={{ marginTop: '0.5rem', paddingLeft: '1rem' }}>
                 요리 과정을 단계별 사진과 설명으로 만들어요.
               </div>
@@ -281,10 +269,7 @@ export const ManualModal: React.FC<ManualModalProps> = ({ isOpen, onClose }) => 
 
           {/* 자주 묻는 질문 */}
           <div style={styles.section}>
-            <h3 style={styles.sectionTitle}>
-              <span>❓</span>
-              <span>자주 묻는 질문</span>
-            </h3>
+            <h3 style={styles.sectionTitle}>자주 묻는 질문</h3>
 
             <div style={{ marginBottom: '1.5rem' }}>
               <strong>Q: 무료인가요?</strong>
@@ -317,10 +302,7 @@ export const ManualModal: React.FC<ManualModalProps> = ({ isOpen, onClose }) => 
 
           {/* 프로 팁 */}
           <div style={styles.section}>
-            <h3 style={styles.sectionTitle}>
-              <span>🎯</span>
-              <span>프로처럼 사용하기</span>
-            </h3>
+            <h3 style={styles.sectionTitle}>프로처럼 사용하기</h3>
 
             <div style={styles.tip}>
               <strong>팁 1:</strong> "프롬프트 제안" 버튼을 누르면 AI가 더 좋은 설명을 만들어줘요!
@@ -341,10 +323,7 @@ export const ManualModal: React.FC<ManualModalProps> = ({ isOpen, onClose }) => 
 
           {/* 문의 */}
           <div style={styles.section}>
-            <h3 style={styles.sectionTitle}>
-              <span>💬</span>
-              <span>도움이 필요하신가요?</span>
-            </h3>
+            <h3 style={styles.sectionTitle}>도움이 필요하신가요?</h3>
             
             <div style={{ textAlign: 'center', padding: '1rem' }}>
               <p style={{ marginBottom: '1rem' }}>

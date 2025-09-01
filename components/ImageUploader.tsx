@@ -97,15 +97,14 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({ title, onImageChan
                         <button
                             onClick={handleClearImage}
                             disabled={isDisabled}
-                            className="absolute top-2 right-2 p-1.5 bg-black bg-opacity-60 rounded-full text-white hover:bg-opacity-80 transition-opacity disabled:opacity-50"
+                            className="absolute top-2 right-2 px-2 py-1 bg-black bg-opacity-60 rounded text-white hover:bg-opacity-80 transition-opacity disabled:opacity-50 text-xs"
                             aria-label="Clear image"
                         >
-                            <span>❌</span>
+                            ×
                         </button>
                     </>
                 ) : (
                     <div className="text-center text-gray-500 group-hover:text-indigo-400">
-                        <div className="text-5xl mx-auto">📤</div>
                         <p className="mt-2 text-sm">클릭하여 업로드</p>
                     </div>
                 )}

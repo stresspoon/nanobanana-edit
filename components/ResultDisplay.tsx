@@ -26,8 +26,7 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({ isLoading, error, 
 
     return (
         <div className="h-full bg-gray-800 border border-gray-700 rounded-xl p-4 flex flex-col">
-             <h3 className="text-lg font-semibold text-gray-300 mb-4 flex items-center gap-2">
-                <span>✨</span>
+             <h3 className="text-lg font-semibold text-gray-300 mb-4">
                 생성된 결과물
             </h3>
             <div className="flex-grow bg-gray-900/50 rounded-lg overflow-auto p-4">
@@ -57,11 +56,11 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({ isLoading, error, 
                                          <a
                                             href={imageUrl}
                                             download={`gemini-lab-result-${Date.now()}.png`}
-                                            className="absolute top-2 right-2 p-1.5 bg-black bg-opacity-60 rounded-full text-white hover:bg-opacity-80 transition-opacity opacity-0 group-hover:opacity-100 focus:opacity-100"
-                                            aria-label="Download image"
+                                            className="absolute top-2 right-2 px-2 py-1 bg-black bg-opacity-60 rounded text-white hover:bg-opacity-80 transition-opacity opacity-0 group-hover:opacity-100 focus:opacity-100 text-xs"
+                                            aria-label="이미지 다운로드"
                                             onClick={(e) => e.stopPropagation()}
                                         >
-                                            <span>💾</span>
+                                            저장
                                         </a>
                                     </div>
                                 );

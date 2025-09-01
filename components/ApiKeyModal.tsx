@@ -126,7 +126,7 @@ export const ApiKeyModal: React.FC<ApiKeyModalProps> = ({ isOpen, onClose, onSav
                 fontSize: '1rem',
               }}
             >
-              {showKey ? '🙈' : '👁️'}
+              {showKey ? '숨김' : '표시'}
             </button>
           </div>
         </div>
