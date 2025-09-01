@@ -424,29 +424,35 @@ export const generateImage = async (prompt: string, aspectRatio: '1:1' | '16:9' 
             throw new Error("Prompt translation failed.");
         }
 
-        const response = await getAI().models.generateImages({
-            model: 'imagen-4.0-generate-001',
-            prompt: englishPrompt,
+        // Use Gemini image preview to avoid Imagen billing requirement.
+        const aspectInstruction = `\n[ASPECT RATIO] Generate the final image directly in ${aspectRatio} aspect ratio. Do not crop the main subject; expand the scene if needed.`;
+        const composed = `${englishPrompt}\n\n[OUTPUT]\n- Return only an image (no text).${aspectInstruction}`;
+
+        const response = await getAI().models.generateContent({
+            model: 'gemini-2.5-flash-image-preview',
+            contents: { parts: [{ text: composed }] },
             config: {
-                numberOfImages: 1,
-                outputMimeType: 'image/png',
-                aspectRatio: aspectRatio,
+                responseModalities: [Modality.IMAGE],
             },
         });
 
-        if (!response.generatedImages || response.generatedImages.length === 0) {
-            throw new Error("Image generation failed, no images returned.");
-        }
-        
-        const imageData = response.generatedImages[0].image;
+        const parts = response.candidates?.[0]?.content?.parts;
+        const imagePart = parts?.find(p => (p as any).inlineData && (p as any).inlineData.mimeType);
 
-        return {
-            mimeType: 'image/png', // The API is configured to return PNG
-            data: imageData.imageBytes,
-        };
+        if (imagePart && (imagePart as any).inlineData?.data && (imagePart as any).inlineData?.mimeType) {
+            return {
+                mimeType: (imagePart as any).inlineData.mimeType,
+                data: (imagePart as any).inlineData.data,
+            };
+        }
+
+        throw new Error('Preview image generation failed: no image returned.');
     } catch (error) {
         console.error("Error generating image:", error);
         const errorMessage = error instanceof Error ? error.message : String(error);
+        if (errorMessage.includes('Imagen API is only accessible to billed users')) {
+            throw new Error('이미지 생성(Imagen) 기능은 현재 결제 계정이 연결된 사용자만 이용할 수 있습니다. Google Cloud 결제를 연결하거나, 관리자에게 유료 키를 요청하세요.');
+        }
         throw new Error(`Failed to generate image: ${errorMessage}`);
     }
 };
